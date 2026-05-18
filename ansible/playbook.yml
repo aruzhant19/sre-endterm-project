@@ -1,0 +1,27 @@
+---
+- name: Configure SRE microservices environment
+  hosts: localhost
+  connection: local
+
+  tasks:
+    - name: Check Docker installation
+      command: docker --version
+      register: docker_version
+      ignore_errors: yes
+
+    - name: Show Docker version
+      debug:
+        var: docker_version.stdout
+
+    - name: Check Kubernetes CLI installation
+      command: kubectl version --client
+      register: kubectl_version
+      ignore_errors: yes
+
+    - name: Show Kubernetes CLI version
+      debug:
+        var: kubectl_version.stdout
+
+    - name: Display deployment message
+      debug:
+        msg: "Environment is prepared for Docker, Kubernetes, Prometheus and Grafana deployment."
